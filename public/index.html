@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuthentApp - Connexion & Inscription</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+  </div>
+
+  <!-- ==================== PAGE AUTH ==================== -->
+  <div id="auth-page" class="container">
+    <div class="card">
+      <div class="card-header">
+        <h1>🔐 AuthentApp</h1>
+        <p class="subtitle">Bienvenue ! Connectez-vous ou créez un compte.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Connexion</button>
+        <button class="tab" data-tab="register">Inscription</button>
+      </div>
+
+      <!-- Message d'erreur/succès -->
+      <div id="message" class="message hidden"></div>
+
+      <!-- Formulaire Connexion -->
+      <form id="login-form" class="form">
+        <div class="input-group">
+          <label for="login-email">📧 Email</label>
+          <input type="email" id="login-email" placeholder="votre@email.com" required>
+        </div>
+        <div class="input-group">
+          <label for="login-password">🔒 Mot de passe</label>
+          <input type="password" id="login-password" placeholder="Votre mot de passe" required>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <span class="btn-text">Se connecter</span>
+          <span class="btn-loader hidden">⏳</span>
+        </button>
+      </form>
+
+      <!-- Formulaire Inscription -->
+      <form id="register-form" class="form hidden">
+        <div class="input-group">
+          <label for="reg-username">👤 Nom d'utilisateur</label>
+          <input type="text" id="reg-username" placeholder="MonPseudo" required minlength="3">
+        </div>
+        <div class="input-group">
+          <label for="reg-email">📧 Email</label>
+          <input type="email" id="reg-email" placeholder="votre@email.com" required>
+        </div>
+        <div class="input-group">
+          <label for="reg-password">🔒 Mot de passe</label>
+          <input type="password" id="reg-password" placeholder="Min. 6 caractères" required minlength="6">
+        </div>
+        <div class="input-group">
+          <label for="reg-confirm">🔒 Confirmer le mot de passe</label>
+          <input type="password" id="reg-confirm" placeholder="Même mot de passe" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <span class="btn-text">Créer mon compte</span>
+          <span class="btn-loader hidden">⏳</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE DASHBOARD ==================== -->
+  <div id="dashboard-page" class="container hidden">
+    <div class="card">
+      <div class="card-header">
+        <h1>🎉 Bienvenue !</h1>
+        <p class="subtitle">Vous êtes connecté(e).</p>
+      </div>
+
+      <div class="profile-section">
+        <div class="avatar" id="avatar">?</div>
+        <div class="profile-info">
+          <h2 id="profile-username">-</h2>
+          <p id="profile-email">-</p>
+          <p class="profile-date">Membre depuis : <span id="profile-date">-</span></p>
+        </div>
+      </div>
+
+      <button id="logout-btn" class="btn btn-danger">🚪 Se déconnecter</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
